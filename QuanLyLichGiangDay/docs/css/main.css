@@ -1,0 +1,1005 @@
+/* /docs/css/main.css */
+
+/* --- Biến màu (Chế độ Sáng - Mặc định) --- */
+:root {
+    --primary-color: #4a69bd;
+    --secondary-color: #1e3799;
+    --background-color: #f5f7fa;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --light-text-color: #777;
+    --border-color: #e0e0e0;
+    --white-color: #fff;
+    --danger-color: #e74c3c;
+    --success-color: #2ecc71;
+    --warning-color: #f1c40f;
+    --info-color: #17a2b8;
+    --table-header-bg: #f9fafb;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Biến màu (Chế độ Tối) --- */
+[data-theme="dark"] {
+    --primary-color: #5a79c7;
+    --secondary-color: #3c5aaa;
+    --background-color: #121212;
+    --sidebar-bg: #1e1e1e;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --light-text-color: #888;
+    --border-color: #333;
+    --white-color: #fff;
+    --table-header-bg: #2a2a2a;
+    --shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* --- CÀI ĐẶT CƠ BẢN --- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Thêm cho FullCalendar ở Dark Mode */
+[data-theme="dark"] .fc {
+    --fc-border-color: #333;
+    --fc-daygrid-event-dot-width: 8px;
+    --fc-list-event-hover-bg-color: #2a2a2a;
+    --fc-neutral-bg-color: rgba(208, 208, 208, 0.3);
+    --fc-page-bg-color: #1e1e1e;
+    --fc-list-even-row-bg-color: #1e1e1e;
+    --fc-list-odd-row-bg-color: #1e1e1e;
+}
+[data-theme="dark"] .fc-col-header-cell-cushion, 
+[data-theme="dark"] .fc-daygrid-day-number,
+[data-theme="dark"] .fc-list-day-text,
+[data-theme="dark"] .fc-list-day-side-text,
+[data-theme="dark"] .fc-list-event-title,
+[data-theme="dark"] .fc-event-main,
+[data-theme="dark"] .fc-button {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .fc-button-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* === BỐ CỤC MỚI === */
+.page-wrapper {
+    display: flex;
+    padding-top: 70px; /* Chiều cao của top-nav */
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+/* === THANH HEADER MỚI (TOP-NAV) === */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    height: 70px;
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001; /* Luôn ở trên cùng */
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.top-nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.hamburger-menu {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 10px;
+    margin-right: 15px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+    border-radius: 6px;
+}
+.hamburger-menu:hover {
+    color: var(--primary-color);
+    background-color: var(--background-color);
+}
+
+.top-nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: none; /* Chỉ hiện khi sidebar ẩn */
+}
+
+/* Phần bên phải header */
+.top-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Khoảng cách giữa các mục */
+}
+
+/* Nút Đăng ký lịch (ví dụ) */
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.register-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 105, 189, 0.3);
+}
+
+
+/* Nút chế độ tối mới */
+.theme-toggle-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle {
+    position: relative;
+    display: inline-block;
+    width: 60px; /* Rộng hơn */
+    height: 30px; /* Cao hơn */
+}
+
+.theme-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+    /* Thêm icon vào slider */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+
+.slider i {
+    font-size: 14px;
+    transition: .4s;
+    z-index: 2; /* Nằm trên ::before */
+}
+
+.slider .fa-sun {
+    color: #f39c12; /* Màu mặt trời */
+}
+
+.slider .fa-moon {
+    color: #f1c40f; /* Màu mặt trăng */
+}
+
+.theme-toggle input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+/* Ẩn icon không hoạt động */
+.theme-toggle input:checked + .slider .fa-sun {
+    transform: translateX(30px);
+    opacity: 0;
+}
+.theme-toggle input:not(:checked) + .slider .fa-moon {
+    transform: translateX(-30px);
+    opacity: 0;
+}
+
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px; /* To hơn */
+    width: 22px; /* To hơn */
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    z-index: 1; 
+}
+
+.theme-toggle input:checked + .slider:before {
+    transform: translateX(30px); /* Di chuyển 30px */
+}
+
+
+/* Menu người dùng bên phải */
+.user-profile {
+    position: relative;
+    cursor: pointer;
+}
+.user-profile-name {
+    font-weight: 500;
+    color: var(--text-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+.user-profile-name:hover {
+    background-color: var(--background-color);
+}
+.user-profile-name i {
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+.user-profile.active .user-profile-name i {
+    transform: rotate(180deg);
+}
+.user-profile-dropdown {
+    display: none; /* Ẩn mặc định */
+    position: absolute;
+    right: 0;
+    top: 50px; /* Ngay dưới tên */
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    width: 220px;
+    overflow: hidden;
+    z-index: 1002;
+}
+.user-profile.active .user-profile-dropdown {
+    display: block; /* Hiện khi bấm */
+}
+.dropdown-header {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.dropdown-header strong {
+    color: var(--text-color);
+}
+.dropdown-header span {
+    color: var(--light-text-color);
+    font-size: 0.9em;
+    display: block;
+}
+.dropdown-item {
+    display: block;
+    padding: 12px 15px;
+    color: var(--text-color);
+    transition: background-color 0.2s ease;
+}
+.dropdown-item:hover {
+    background-color: var(--background-color);
+}
+.dropdown-item.logout {
+    color: var(--danger-color);
+    font-weight: 500;
+}
+.dropdown-item i {
+    margin-right: 10px;
+    width: 16px;
+}
+
+/* === SIDEBAR (ĐÃ NÂNG CẤP) === */
+.sidebar {
+    width: 280px; /* Rộng hơn một chút */
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 70px); /* Chiều cao mới = 100% - chiều cao top-nav */
+    position: sticky; /* Dính vào bên trái */
+    top: 70px; /* Dính ngay dưới top-nav */
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+/* Trạng thái ẨN */
+body.sidebar-collapsed .sidebar {
+    width: 0; /* Thu về 0 */
+    transform: translateX(-100%); /* Biến mất về bên trái */
+    padding: 0;
+    border: none;
+    opacity: 0;
+}
+/* Ẩn các thành phần con khi thu gọn */
+body.sidebar-collapsed .sidebar > * {
+    display: none;
+}
+
+/* Hiện logo trên top-nav khi sidebar ẩn */
+body.sidebar-collapsed .top-nav-logo {
+    display: block;
+}
+
+/* === MAIN CONTENT (ĐÃ NÂNG CẤP) === */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    height: calc(100vh - 70px); /* Chiều cao mới */
+    overflow-y: auto;
+    box-sizing: border-box;
+    transition: margin-left 0.3s ease;
+}
+
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+    /* Trên di động, sidebar sẽ hiện đè lên nội dung
+      chứ không đẩy nội dung sang
+    */
+    .sidebar {
+        position: fixed; /* Đè lên */
+        left: 0;
+        top: 70px; /* Dưới top-nav */
+        width: 280px; /* Giữ nguyên chiều rộng khi hiện */
+        transform: translateX(-100%); /* Ẩn mặc định */
+        z-index: 1002; /* Nổi lên trên */
+        height: calc(100vh - 70px);
+        opacity: 1; /* Luôn hiển thị */
+    }
+    .sidebar > * {
+        display: flex; /* Luôn hiển thị các thành phần con */
+        flex-direction: column;
+    }
+    .sidebar .sidebar-menu {
+        flex-grow: 1;
+    }
+    
+    /* Khi .sidebar-toggled được thêm vào <body> (bằng JS) */
+    body.sidebar-toggled .sidebar {
+        transform: translateX(0); /* Hiện sidebar */
+    }
+    
+    .main-content {
+        margin-left: 0 !important; /* Luôn chiếm toàn bộ */
+        padding: 20px;
+    }
+
+    .top-nav {
+        padding: 0 15px;
+    }
+    .top-nav-right {
+        gap: 10px;
+    }
+    
+    /* Ẩn chữ trên nút (ví dụ) */
+    .nav-btn span {
+        display: none;
+    }
+    .nav-btn {
+        padding: 10px;
+    }
+
+    /* Ẩn logo trên top-nav trên di động */
+    .top-nav-logo {
+        display: none !important;
+    }
+}
+
+
+/* --- CÁC PHẦN BÊN TRONG SIDEBAR --- */
+.sidebar-header {
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+.sidebar-header .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.sidebar-menu {
+    list-style-type: none;
+    padding: 20px 0;
+    margin: 0;
+    flex-grow: 1; /* Đẩy user-info xuống dưới */
+    overflow-y: auto;
+}
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: var(--light-text-color);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    position: relative; /* <-- SỬA LỖI: Thêm dòng này */
+}
+.sidebar-menu li a:hover,
+.sidebar-menu li.active a {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+.sidebar-menu li a i {
+    margin-right: 15px;
+    width: 20px;
+    font-size: 1.1rem;
+}
+
+/* Ẩn .user-info và .theme-switch-wrapper cũ đi */
+.user-info {
+    display: none;
+}
+.theme-switch-wrapper {
+    display: none;
+}
+
+/* --- CÁC STYLE KHÁC GIỮ NGUYÊN HOẶC CẬP NHẬT --- */
+.page-header {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+.page-header h1 { margin: 0; font-size: 2rem; color: var(--text-color); }
+.page-header p { margin: 5px 0 0 0; font-size: 1rem; color: var(--light-text-color); }
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    /* Thêm padding và border cho đẹp hơn */
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.card-header h2 { margin: 0; font-size: 1.3rem; color: var(--text-color); }
+/* Thêm style cho icon trong card-header */
+.card-header h2 i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+.data-table thead th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-color);
+    transition: background-color 0.3s ease;
+}
+.data-table tbody tr:hover {
+    background-color: var(--background-color);
+    transition: background-color 0.3s ease;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 8px; color: var(--text-color); }
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box; 
+    transition: all 0.3s ease;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.2);
+}
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+.btn:hover { 
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+.btn i { /* Thêm icon cho nút */
+    margin-left: 5px;
+    margin-right: 5px;
+}
+.btn-primary { background-color: var(--primary-color); color: var(--white-color); }
+.btn-danger { background-color: var(--danger-color); color: var(--white-color); }
+.btn-secondary { background-color: #6c757d; color: var(--white-color); }
+.btn-success { background-color: var(--success-color); color: var(--white-color); }
+.btn-info { background-color: var(--info-color); color: var(--white-color); }
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+.alert { padding: 15px; margin-bottom: 20px; border-radius: 8px; border: 1px solid transparent; }
+.alert-success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
+.alert-danger { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+.alert-warning { background-color: #fff3cd; border-color: #ffeeba; color: #856404; }
+.modal {
+  display: none; position: fixed; z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 10% auto;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+  width: 80%;
+  max-width: 500px;
+  border-radius: 12px;
+  position: relative;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: var(--shadow);
+}
+.modal-content.large { max-width: 800px; }
+.close-btn {
+  color: var(--light-text-color);
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+.close-btn:hover, .close-btn:focus {
+  color: var(--text-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+.badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8em; font-weight: 600; }
+.badge-admin { background-color: var(--danger-color); color: white; }
+.badge-lecturer { background-color: var(--primary-color); color: white; }
+.notification-badge { 
+    background-color: var(--danger-color); 
+    color: white; 
+    padding: 2px 6px; 
+    font-size: 0.75rem; 
+    font-weight: bold; 
+    border-radius: 50%; 
+    animation: pulse 2s infinite;
+
+    /* --- SỬA LỖI: Thay thế cho margin/vertical-align --- */
+    position: absolute;
+    top: 34%; /* Căn giữa theo chiều dọc */
+    right: 20px; /* Cách lề phải 20px */
+    transform: translateY(-50%); /* Hoàn tất căn giữa */
+    margin-left: 0; /* Ghi đè margin-left cũ */
+}
+
+/* Thêm keyframes cho animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* CSS cho trạng thái phòng */
+.status-message { font-size: 0.9em; font-weight: bold; padding: 5px; margin-top: 5px; border-radius: 4px; display: none; }
+.status-available { color: #28a745; background-color: #d4edda; }
+.status-conflict { color: #dc3545; background-color: #f8d7da; }
+.status-error { color: #721c24; background-color: #f8d7da; }
+.status-idle { display: none; }
+
+
+/* ================================================= */
+/* === PHẦN CSS MỚI ĐỂ LÀM ĐẸP DASHBOARD (THÊM VÀO) === */
+/* ================================================= */
+
+.dashboard-stats-grid {
+    display: grid;
+    /* Tự động chia cột:
+      - Tối thiểu 280px
+      - Tối đa 3 cột (1fr)
+      - Tự động xuống hàng nếu không đủ chỗ
+    */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; /* Khoảng cách giữa các thẻ */
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Khoảng cách giữa icon và chữ */
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px); /* Nhấc thẻ lên khi hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Bo tròn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon i {
+    font-size: 1.5rem; /* Kích thước icon */
+}
+
+.stat-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 2rem;
+    color: var(--text-color);
+}
+
+.stat-info p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--light-text-color);
+}
+/* ================================================= */
+/* === NÂNG CẤP GIAO DIỆN CHUYÊN NGHIỆP (THÊM VÀO) === */
+/* ================================================= */
+
+/* --- 1. Nút bấm dạng Icon (cho Sửa, Xóa, Xem) --- */
+
+/* Lớp cơ sở cho nút icon */
+.btn-icon {
+    padding: 8px 10px; /* Làm cho nút vuông hơn */
+    font-size: 0.9rem;
+    width: 40px; /* Cố định chiều rộng */
+    text-align: center;
+}
+
+/* Ẩn chữ bên trong nút icon */
+.btn-icon .btn-text {
+    display: none;
+}
+
+/* Hiển thị icon bằng FontAwesome */
+.btn-icon::before {
+    font-family: "Font Awesome 6 Free"; /* Đảm bảo dùng FontAwesome 6 */
+    font-weight: 900;
+    font-size: 1em;
+}
+
+/* NÚT XEM (MẮT) 👁️ */
+.btn-view {
+    background-color: var(--info-color); /* Màu xanh info */
+    color: white;
+}
+.btn-view::before {
+    content: "\f06e"; /* Icon con mắt */
+}
+.btn-view:hover {
+    background-color: #117a8b; /* Đậm hơn khi hover */
+}
+
+/* NÚT SỬA (BÚT CHÌ) ✏️ */
+.btn-edit {
+    background-color: var(--warning-color); /* Màu vàng */
+    color: #333; /* Chữ đen cho dễ đọc */
+}
+.btn-edit::before {
+    content: "\f040"; /* Icon bút chì */
+}
+.btn-edit:hover {
+    background-color: #e0a800; /* Đậm hơn khi hover */
+}
+
+/* NÚT XÓA (THÙNG RÁC) 🗑️ */
+.btn-delete {
+    background-color: var(--danger-color); /* Màu đỏ */
+    color: white;
+}
+.btn-delete::before {
+    content: "\f2ed"; /* Icon thùng rác */
+}
+.btn-delete:hover {
+    background-color: #c82333; /* Đậm hơn khi hover */
+}
+
+/*
+ * SỬA LỖI NÚT KÍCH HOẠT (THÊM ICON DẤU TÍCH)
+ * (Thêm vào cuối file main.css)
+ */
+
+.btn-icon.btn-success {
+    background-color: var(--success-color); /* Màu xanh lá */
+    color: #fff;
+}
+
+.btn-icon.btn-success:hover {
+    background-color: var(--success-hover-color); /* Màu xanh lá đậm hơn */
+    transform: translateY(-1px);
+}
+
+/* Thêm icon dấu tích (fa-check) */
+.btn-icon.btn-success::before {
+    content: "\f00c"; /* Đây là mã của icon "dấu tích" trong Font Awesome */
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Solid";
+    font-weight: 900;
+    font-size: 1.1em; /* Tùy chỉnh kích thước icon nếu cần */
+}
+/* --- 2. Cải thiện Form cho chuyên nghiệp hơn --- */
+
+/* Chia form thành 2 cột */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 25px; /* Chỉ khoảng cách ngang */
+}
+
+/* Chia form thành 3 cột */
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 25px;
+}
+
+/* Căn lề nút bấm trong form */
+.form-actions {
+    margin-top: 20px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+/* ================================================= */
+/* === (NÂNG CẤP) CSS CHO PHÂN TRANG GIỐNG HÌNH ẢNH === */
+/* ================================================= */
+
+.pagination-wrapper {
+    display: flex;
+    justify-content: center; /* Căn giữa */
+    margin-top: 25px;
+    padding-bottom: 10px;
+}
+
+.pagination {
+    display: flex;
+    list-style-type: none;
+    padding-left: 0;
+    gap: 8px; /* Tạo khoảng cách 8px giữa các nút */
+}
+
+/* Ẩn mục li (không cần thiết) */
+.page-item {
+    border-left: none; /* Bỏ border cũ */
+}
+
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 500;
+    
+    /* Tạo hình tròn */
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%; 
+    
+    /* Màu sắc (cho Dark Mode, giống trong hình) */
+    /* Bạn có thể dùng var(--card-bg) nếu muốn */
+    background-color: #2a2a2a; 
+    color: var(--text-color); 
+    
+    transition: all 0.2s ease;
+}
+
+/* Khi hover vào nút */
+.page-link:hover {
+    background-color: #3a3a3a;
+    color: var(--white-color);
+}
+
+/* Nút được chọn (Active) */
+.page-item.active .page-link {
+    /* Màu cam/vàng giống trong hình */
+    background-color: var(--warning-color); /* Lấy từ biến :root của bạn */
+    color: #111; /* Chữ đen cho dễ đọc */
+    font-weight: 700;
+    cursor: default;
+}
+
+/* Nút bị vô hiệu hóa (Disabled) */
+.page-item.disabled .page-link {
+    color: var(--light-text-color);
+    background-color: #222; /* Tối hơn một chút */
+    pointer-events: none;
+    opacity: 0.6;
+}
+/* =========================================== */
+/* === BỔ SUNG CHO BIỂU ĐỒ DASHBOARD === */
+/* =========================================== */
+
+.dashboard-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.chart-container-large {
+    /* Chiếm 2/3 không gian */
+    grid-column: span 8;
+}
+
+.chart-container-small {
+    /* Chiếm 1/3 không gian */
+    grid-column: span 4;
+}
+
+.chart-container-full {
+    /* Chiếm toàn bộ không gian */
+    grid-column: span 12;
+}
+
+.card .card-body canvas {
+    /* Đảm bảo canvas vừa vặn */
+    position: relative;
+    width: 100% !important;
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 992px) {
+    .chart-container-large,
+    .chart-container-small {
+        grid-column: span 12;
+    }
+}
+
+/* =========================================== */
+/* === BỐ CỤC & BIỂU ĐỒ DASHBOARD (TỔNG HỢP) === */
+/* =========================================== */
+
+/* 1. Bố cục lưới (Grid Layout) */
+.dashboard-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 2. Các ô (Card Containers) */
+.chart-container-large {
+    grid-column: span 8;
+}
+.chart-container-small {
+    grid-column: span 4;
+}
+.chart-container-full {
+    grid-column: span 12;
+}
+
+/* 3. Chiều cao Biểu đồ (Cố định 350px) */
+/* Áp dụng cho Mật độ, Yêu cầu, và Khối lượng */
+.chart-container-large .card-body,
+.chart-container-small .card-body,
+.chart-container-full .card-body {
+    height: 350px;
+    padding: 15px;
+    position: relative;
+}
+
+/* =================================================== */
+/* === GHI ĐÈ: Bảng Dashboard (Sửa lỗi Sáng/Tối) === */
+/* =================================================== */
+
+/* 1. Sửa Tiêu đề (Header) Bảng */
+.dashboard-chart-grid .card-body.table-container .data-table thead {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.dashboard-chart-grid .card-body.table-container .data-table th {
+    background-color: transparent;
+    /* Buộc dùng màu chữ chính (tự đổi Sáng/Tối) */
+    color: var(--text-color); 
+    text-align: left; 
+    padding-left: 10px;
+    /* Đảm bảo chữ tiêu đề rõ ràng */
+    opacity: 1; 
+}
+
+/* 2. Sửa Nội dung (Body) Bảng */
+.dashboard-chart-grid .card-body.table-container .data-table tbody td {
+    /* Buộc dùng màu chữ chính (tự đổi Sáng/Tối) */
+    color: var(--text-color);
+    /* Làm mờ một chút để phân biệt với tiêu đề */
+    opacity: 0.85; 
+    padding-left: 10px; /* Căn lề giống tiêu đề */
+}
+
+/* 6. Đảm bảo Canvas vừa vặn */
+.card-body canvas {
+    position: relative;
+    width: 100% !important;
+    height: 100% !important; /* Đã được bọc trong div 350px */
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .chart-container-large,
+    .chart-container-small {
+        grid-column: span 12;
+    }
+}
+
+/* =================================================== */
+/* === BỔ SUNG: BIỂU ĐỒ GANTT CHI TIẾT (HÀNG 2) === */
+/* =================================================== */
+
+/* 1. Đặt KHUNG chứa biểu đồ Gantt */
+/* Chúng ta dùng lại class .table-container của bảng cũ */
+.card-body.table-container {
+    height: 450px; /* Chiều cao cố định cho KHUNG */
+    max-height: 450px; 
+    overflow-y: auto;  /* Thêm cuộn Y cho KHUNG */
+    padding: 15px;
+    position: relative;
+}
+
+/* 2. Đặt CANVAS bên trong (để JS điều khiển) */
+#ganttScheduleChart {
+    width: 100% !important;
+    min-height: 400px; /* Chiều cao tối thiểu */
+    /* Chiều cao động sẽ do JS đặt */
+}
+
+/* Trong file CSS của bạn */
+:root {
+    --text-color: #333;
+    --background-light: #f7f7f7;
+    --border-color: #ccc;
+    /* ... các biến màu khác */
+}
+
+[data-theme="dark"] {
+    --text-color: #f7f7f7;
+    --background-light: #444; /* Màu nền cho Modal/Card trong Dark Mode */
+    --border-color: #666;
+    /* ... các biến màu khác */
+}
+

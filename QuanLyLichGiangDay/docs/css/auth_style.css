@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+    --background: #1634c9db;
+    --text: #fff;
+    --text2: #000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: url(https://atm273446-s3user.vcos.cloudstorage.com.vn/dhdainam/asset/asset/fixed/awvhf0v6rp9vsfk4l4gi20230717030908_thump.jpg); /* Đường dẫn đúng từ docs/css/ đến /img/ */
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 0 20px;
+}
+
+.form-containet {
+    display: flex;
+    width: 1000px;
+    height: 600px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.col-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 55%;
+    background: rgba(255, 255, 255, 0.3);
+    background-repeat: blur(30px);
+    border-radius: 0 30% 20% 0;
+    transition: border-radius .3s;
+}
+
+.image-layer {
+    position: relative;
+}
+
+.form-image-main {
+    width: 350px;
+}
+
+.fi-2 {
+    animation: up-down 2s ease-in-out alternate infinite;
+}
+
+@keyframes up-down {
+    to {
+        transform: translateY(20px);
+    }
+}
+
+.form-image-1, .form-image-2, .form-image-3 {
+    position: absolute;
+}
+.form-image-1 { width: 200px; }
+.form-image-2 { width: 100px; margin-left: 35px; }
+.form-image-3 { width: 90px; left: 0; }
+
+.featured-words {
+    color: var(--text);
+    width: 300px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.featured-words span {
+    font-weight: 600;
+    color: var(--text2);
+}
+
+.col-2 {
+    position: relative;
+    width: 45%;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.btn-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn {
+    font-weight: 500;
+    padding: 5px 30px;
+    border: none;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-1 {
+    background: var(--background);
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.login-form, .register-form {
+    position: absolute;
+    left: -50%; /* Ẩn form mặc định */
+    opacity: 0;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 4vw;
+    transition: .3s;
+}
+
+.login-form {
+    left: 50%; /* Hiện form đăng nhập mặc định trên trang login */
+    opacity: 1;
+}
+
+
+.form-title {
+    margin: 40px 0;
+    color: var(--text);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.form-inputs {
+    width: 100%;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-field {
+    width: 100%;
+    height: 55px;
+    padding: 0 15px;
+    margin: 10px 0;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+::placeholder {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.input-box .icon {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    color: var(--text);
+}
+
+.forget-pass {
+    display: flex;
+    justify-content: right;
+    gap: 14px;
+}
+
+.forget-pass a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forget-pass a:hover {
+    text-decoration: underline;
+}
+
+.input-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 55px;
+    padding: 0 15px;
+    margin: 10px 0;
+    color: var(--text);
+    background: var(--background);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.input-submit:hover {
+    gap: 15px;
+}
+
+@media(max-width: 892px) {
+    .form-containet {
+        width: 80%;
+    }
+    .col-1 {
+        display: none;
+    }
+    .col-2 {
+        width: 100%;
+    }
+}
